@@ -1,0 +1,25 @@
+{
+ "name": "devin-zh-pack",
+ "version": "0.1.0",
+ "built": "2026-11-22",
+ "shell": {
+  "namespaces": 429,
+  "entries": 33862
+ },
+ "kernel": {
+  "extension": "ms-ceintl.vscode-language-pack-zh-hans-1.131.2026090407",
+  "version": "1.131.2026090407",
+  "entries": 24502,
+  "extras_applied": 110
+ },
+ "tested": {
+  "windows": "Devin 3.14.30833 (product.json 1.141.2, commit a165b2eb)"
+ },
+ "launchers": {
+  "windows": "安装汉化.bat（双击菜单：安装/体检/卸载）",
+  "macos": "install.command（双击；首次需 chmod +x）",
+  "linux": "python3 install.py --kernel"
+ },
+ "darwin_linux": "same-commit same-release verification passed (payload coverage 99.81%); install untested on real machines",
+ "requires": "python3.8+ (stdlib only); node optional for syntax gate"
+}
