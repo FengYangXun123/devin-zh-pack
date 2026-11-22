@@ -4,11 +4,11 @@
 
 ## 1. devin-zh（社区词典）
 
-- 上游仓库：https://github.com/vvvvvvvvvashhh/devin-zh （MIT License）
-- 状态：上游已删除（404），本仓持有全量 MIT 快照（`data/community-devin-zh-snapshot/`，
-  含原版 LICENSE 与 README）
-- 本包词典中约 2,434 条词条经键名归一化匹配自该项目的译文，随本包以 MIT 继续
-  分发，其许可文本如下（原样保留）：
+- 上游仓库：https://github.com/vvvvvvvvvashhh/devin-zh （MIT License，活跃）
+- 本包词典中约 2,434 条词条经键名归一化匹配自该项目的译文。整合时留存的
+  全量快照（含原版 LICENSE 与 README）经 git blob sha 比对，与上游 main
+  逐字节一致
+- 该项目 MIT 许可文本如下（原样保留）：
 
 > MIT License — Copyright (c) 2025 vvvvvvvvvashhh
 >

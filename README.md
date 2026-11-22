@@ -123,7 +123,7 @@ Devin **自动更新会覆盖外壳汉化**（界面回英文）——这是官�
 **直接构成包内容的第三方成果：**
 
 - [ms-ceintl.vscode-language-pack-zh-hans](https://github.com/microsoft/vscode-loc) — Microsoft / VS Code 语言包项目（MIT），本包内核层的基础
-- [vvvvvvvvvashhh/devin-zh](https://github.com/vvvvvvvvvashhh/devin-zh) — 社区词典（MIT，上游已删除，本包持有全量 MIT 快照并继续分发，约 2,434 条词条源自该项目）
+- [vvvvvvvvvashhh/devin-zh](https://github.com/vvvvvvvvvashhh/devin-zh) — 社区词典（MIT，活跃；本包约 2,434 条词条源自该项目，整合快照经比对与上游逐字节一致）
 
 **设计模式借鉴（未复制代码，特此致谢）：**
 
