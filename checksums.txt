@@ -1,8 +1,8 @@
 # devin-zh-pack integrity list (sha256)
 
-ceb69aabef5062f85daf1287d21599a775157c2335f116b60cf1a195dc8b1161  install.py
-5823f45a89578e5d1e37daa69a64403015627fdd7958268d91908bd388c4ee7f  manifest.json
+183b84de20a19fc82534f2d26d9c0bf396e0a770fd6e40366d9ce83b51bdeaa3  install.py
+2296d924f4c1aafab8ed8c9d47978a544f67857fdb5bd4f4cd41eefb0bb612c6  manifest.json
 e801b45c7b927f58e953213cb917cf6f115f3e38095622b74ea28281d6ff5209  安装汉化.bat
 06b817343da04690acbebc6e2a5da440403e4235133530f009096b9e3f5859de  install.command
-cb4c3bcd3450ecbb9ae1b5e86ac10cf9f3b301de12156da42b0f6fb90a6b804c  payload/webapp-zh.json
-cacb8c1d4c511aa04cbedc6dd21faaed31d4fcbb84c76aacc9fde14f0813ac86  payload/langpack/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026090407/translations/main.i18n.json
+f0e9dc2d37052dd8f39a6f36fcc4a14be6ba8507e6049a168db65060c5804b34  payload/webapp-zh.json
+eff4d51bbddc69fca3afae6e0653688f40cc904125ad151f0a8e34dbe5dbc228  payload/langpack/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026090407/translations/main.i18n.json

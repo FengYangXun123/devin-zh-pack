@@ -597,6 +597,10 @@ def clear_kernel_nls_cache() -> None:
         print("无内核语言包缓存需要清理")
 
 
+def locale_entry(newline: str) -> str:
+    return newline.join((',', '', '\t// Display language.', '\t"locale": "zh-cn"'))
+
+
 def install_kernel() -> None:
     if not os.path.isdir(LANGPACK_SRC):
         die(2, f"缺少内核语言包 {LANGPACK_SRC} —— 安装包不完整")
@@ -635,13 +639,15 @@ def install_kernel() -> None:
 
     argv_path = os.path.join(devin_user_dir(), "argv.json")
     if os.path.exists(argv_path):
-        text = open(argv_path, encoding="utf-8").read()
+        with open(argv_path, encoding="utf-8", newline="") as fh:
+            text = fh.read()
         if '"locale"' not in text:
             pos = text.rfind("\n}")
             if pos > 0:
-                text = (text[:pos] + ',\n\n\t// Display language.\n\t"locale": "zh-cn"'
-                        + text[pos:])
-                open(argv_path, "w", encoding="utf-8").write(text)
+                newline = "\r\n" if text[pos - 1] == "\r" else "\n"
+                pos += 1 - len(newline)
+                with open(argv_path, "w", encoding="utf-8", newline="") as fh:
+                    fh.write(text[:pos] + locale_entry(newline) + text[pos:])
                 print("已在 argv.json 设定 locale=zh-cn")
     clear_kernel_nls_cache()
     print("内核语言包安装完成（重启 Devin 后，编辑器/菜单区生效）")
@@ -664,10 +670,12 @@ def remove_kernel() -> None:
     # 写入的精确形态：用户自己设过 locale 的不动。
     argv_path = os.path.join(devin_user_dir(), "argv.json")
     if os.path.exists(argv_path):
-        text = open(argv_path, encoding="utf-8").read()
-        patched = text.replace(',\n\n\t// Display language.\n\t"locale": "zh-cn"', "")
+        with open(argv_path, encoding="utf-8", newline="") as fh:
+            text = fh.read()
+        patched = text.replace(locale_entry("\r\n"), "").replace(locale_entry("\n"), "")
         if patched != text:
-            open(argv_path, "w", encoding="utf-8").write(patched)
+            with open(argv_path, "w", encoding="utf-8", newline="") as fh:
+                fh.write(patched)
             print("已从 argv.json 移除 locale=zh-cn")
 
 
