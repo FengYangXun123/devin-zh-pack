@@ -6,11 +6,12 @@ A community Simplified Chinese language pack for [Devin Desktop](https://docs.de
 (Cognition's agent-native desktop app, VS Code-based). Self-contained installer,
 fully offline, no telemetry, fully reversible.
 
-- **Shell UI** (Devin React layer): **99.7%** coverage against 3.14.30833 (33,676 / 33,771 keys)
-- **Editor kernel** (VS Code layer): official zh-hans language pack ∪ 110 hand-translated
-  extras, **74.3%**
-- Tested end-to-end on **Windows x64**; verified against official packages on
-  **macOS (darwin-arm64)** and **Windows arm64** (same commit, identical catalogs)
+- **Shell UI** (Devin React layer): **99.99%** coverage against 3.16.16 (36,471 / 36,474 keys)
+- **Editor kernel** (VS Code layer): official zh-hans language pack ∪ 133 hand-translated
+  extras, **84.18%** (23,259 / 27,629)
+- Tested end-to-end on **Windows x64** (install → uninstall → reinstall round-trip);
+  cross-platform catalog compatibility was verified on **macOS (darwin-arm64)** and
+  **Windows arm64** in the 3.14 era (same commit, identical catalogs)
 
 ## Install (Windows / macOS)
 
@@ -47,10 +48,10 @@ the official channel**.
 [Devin Desktop](https://docs.devin.ai/zh/desktop)（Cognition 官方桌面端，基于 VS Code 内核）
 的**社区简体中文语言包**。双层汉化，一个安装器搞定，自包含、完全离线、无遥测、可完整还原。
 
-| 层 | 做法 | 覆盖率（对 3.14.30833 实测） |
+| 层 | 做法 | 覆盖率（对 3.16.16 实测） |
 |---|---|---|
-| 外壳（Devin React 界面） | i18next 中文资源包注入 | **33,676 / 33,771 = 99.7%**（其余 95 键回退英文显示） |
-| 内核（VS Code 编辑器区） | 官方简体中文语言包 ∪ 110 条手译补串，预合并整包分发 | **74.3%** |
+| 外壳（Devin React 界面） | i18next 中文资源包注入 | **36,471 / 36,474 = 99.99%**（3 条数值型字段回退英文） |
+| 内核（VS Code 编辑器区） | 官方简体中文语言包 ∪ 133 条手译补串，预合并整包分发 | **23,259 / 27,629 = 84.18%** |
 
 词典经多模型翻译 + 双模型共识校对 + 独立审读三道工序；品牌词、URL、占位符、快捷键标记均有闸门保护。
 
@@ -100,7 +101,7 @@ python3 install.py --remove --kernel # 完整卸载，还原英文
 | macOS (darwin-arm64) | 同上（官方 dmg 实物验证）；真机装机验收待反馈 |
 | Linux | 与 Windows 同构（官方 deb 同 commit 已验证）；可用 WSLg 验收 |
 
-针对版本：**Devin Desktop 3.14.30833**（官方 stable，2026-11-20）。
+针对版本：**Devin Desktop 3.16.16**（官方 stable，2026-12-03）。旧版 3.14 / 3.15 的多平台实测结论见上方验证级别表，3.16 线仅 Windows x64 完成往返实测。
 
 ### 更新与恢复
 
@@ -109,10 +110,11 @@ Devin **自动更新会覆盖外壳汉化**（界面回英文）——这是官�
 
 ### 已知边界（如实标注）
 
-1. **内核层约 74%**：VS Code 内核深处（部分设置贡献项、主进程通知等）仍有英文
+1. **内核层约 84%**：VS Code 内核深处（Devin 自有 `agentHost` / `sessions` / `aiCustomization` 等模块约 4,370 条）仍有英文
 2. **服务端下发内容不翻译**：模型选择器的条目与描述、第三方 Agent 卡片简介等由服务器动态下发，非静态资源，词典结构性够不着——保留英文
-3. **模式 / 档位名与模型名保留英文**：Fusion / Ultra / Normal / Lite、SWE-2、GPT-6.2 Sol 等为产品专名，与官方文档及界面保持一致
-4. 约 30 处真垃圾键（多模型共识拒收）保持英文回退——宁可留英文不硬翻
+3. **首次启动 onboarding 向导为英文**：该向导是独立 React bundle（`ws-onb-*` 不在词典注册表），历代版本同样如此，非本版回归；登录进入主界面后为中文
+4. **模式 / 档位名与模型名保留英文**：Fusion / Ultra / Normal / Lite、SWE-2、GPT-6.2 Sol 等为产品专名，与官方文档及界面保持一致
+5. 3 条 `sessionRejected` 数值型字段（`0.0`）按数据不译规则回退英文
 
 ### 卸载
 
@@ -134,7 +136,7 @@ Devin **自动更新会覆盖外壳汉化**（界面回英文）——这是官�
 
 - [Cognition](https://cognition.ai) 与 [VS Code](https://github.com/microsoft/vscode)（MIT）— Devin Desktop 及其内核的作者；本包只是语言增强层
 
-本包其余约 3.1 万条词典与全部脚本：多模型翻译 + 双模型共识校对 + 独立审读产出，按 MIT 发布。详见 [NOTICE.md](NOTICE.md) 与 [LICENSE](LICENSE)。
+本包其余约 3.7 万条词典与全部脚本：多模型翻译 + 双模型共识校对 + 独立审读产出，按 MIT 发布。详见 [NOTICE.md](NOTICE.md) 与 [LICENSE](LICENSE)。
 
 ### 免责声明
 
