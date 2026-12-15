@@ -6,9 +6,9 @@ A community Simplified Chinese language pack for [Devin Desktop](https://docs.de
 (Cognition's agent-native desktop app, VS Code-based). Self-contained installer,
 fully offline, no telemetry, fully reversible.
 
-- **Shell UI** (Devin React layer): **99.99%** coverage against 3.16.16 (36,471 / 36,474 keys)
-- **Editor kernel** (VS Code layer): official zh-hans language pack ∪ 133 hand-translated
-  extras, **84.18%** (23,259 / 27,629)
+- **Shell UI** (Devin React layer): **99.98%** coverage against 3.17.19 (38,742 / 38,743 keys)
+- **Editor kernel** (VS Code layer): official zh-hans language pack ∪ 126 hand-translated
+  extras, **84.16%** (23,252 / 27,628)
 - Tested end-to-end on **Windows x64** (install → uninstall → reinstall round-trip);
   cross-platform catalog compatibility was verified on **macOS (darwin-arm64)** and
   **Windows arm64** in the 3.14 era (same commit, identical catalogs)
@@ -48,10 +48,10 @@ the official channel**.
 [Devin Desktop](https://docs.devin.ai/zh/desktop)（Cognition 官方桌面端，基于 VS Code 内核）
 的**社区简体中文语言包**。双层汉化，一个安装器搞定，自包含、完全离线、无遥测、可完整还原。
 
-| 层 | 做法 | 覆盖率（对 3.16.16 实测） |
+| 层 | 做法 | 覆盖率（对 3.17.19 实测） |
 |---|---|---|
-| 外壳（Devin React 界面） | i18next 中文资源包注入 | **36,471 / 36,474 = 99.99%**（3 条数值型字段回退英文） |
-| 内核（VS Code 编辑器区） | 官方简体中文语言包 ∪ 133 条手译补串，预合并整包分发 | **23,259 / 27,629 = 84.18%** |
+| 外壳（Devin React 界面） | i18next 中文资源包注入 | **38,742 / 38,743 = 99.98%**（1 条 JSON 示例串保留英文，另有数值型/空值伪键回退） |
+| 内核（VS Code 编辑器区） | 官方简体中文语言包 ∪ 126 条手译补串，预合并整包分发 | **23,252 / 27,628 = 84.16%** |
 
 词典经多模型翻译 + 双模型共识校对 + 独立审读三道工序；品牌词、URL、占位符、快捷键标记均有闸门保护。
 
@@ -101,7 +101,7 @@ python3 install.py --remove --kernel # 完整卸载，还原英文
 | macOS (darwin-arm64) | 同上（官方 dmg 实物验证）；真机装机验收待反馈 |
 | Linux | 与 Windows 同构（官方 deb 同 commit 已验证）；可用 WSLg 验收 |
 
-针对版本：**Devin Desktop 3.16.16**（官方 stable，2026-12-03）。旧版 3.14 / 3.15 的多平台实测结论见上方验证级别表，3.16 线仅 Windows x64 完成往返实测。
+针对版本：**Devin Desktop 3.17.19**（官方 stable，2026-12-14，commit 5c0422a9）。3.17 线仅 Windows x64 完成往返实测（文件层 + 便携版 GUI 实测）。旧版 3.14 / 3.15 / 3.16 的多平台结论见 git 历史。
 
 ### 更新与恢复
 

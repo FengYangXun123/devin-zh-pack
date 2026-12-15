@@ -1,27 +1,29 @@
 {
  "name": "devin-zh-pack",
- "version": "0.1.1-3.16.16",
- "built": "2026-12-06",
+ "version": "0.1.2-3.17.19",
+ "built": "2026-12-15",
  "shell": {
-  "namespaces": 459,
-  "entries": 51684
+  "namespaces": 461,
+  "entries": 38742,
+  "en_total": 38743
  },
  "kernel": {
   "extension": "ms-ceintl.vscode-language-pack-zh-hans-1.131.2026090407",
   "version": "1.131.2026090407",
-  "entries": 27629,
-  "extras_applied": 133,
-  "covered": 23259,
-  "total": 27629
+  "entries": 27628,
+  "extras_applied": 126,
+  "covered": 23252,
+  "total": 27628,
+  "coverage": 84.16
  },
  "tested": {
-  "windows": "Devin 3.16.16 x64 offline file replacement (37875ab7)"
+  "windows": "Devin 3.17.19 x64 (5c0422a9); offline file replacement + portable GUI roundtrip passed"
  },
  "launchers": {
   "windows": "安装汉化.bat（双击菜单：安装/体检/卸载）",
   "macos": "install.command（双击；首次需 chmod +x）",
   "linux": "python3 install.py --kernel"
  },
- "darwin_linux": "Untested for 3.16.16",
+ "darwin_linux": "Untested for 3.17.19",
  "requires": "python3.8+ (stdlib only); node optional for syntax gate"
 }
